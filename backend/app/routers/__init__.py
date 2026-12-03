@@ -1,6 +1,7 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
+"""业务路由汇总：温控覆盖复核为专用路由，需排在通用资源路由之前，
+否则 /api/coverage 会被 /api/{module} 动态路径抢先匹配。"""
 from __future__ import annotations
 
-from app.routers import resource
+from app.routers import coverage, resource
 
-ROUTERS = [resource]
+ROUTERS = [coverage, resource]

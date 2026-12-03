@@ -19,6 +19,8 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  /** 仅在列表展示、不在登记表单出现的服务端生成字段（如入账时间）。 */
+  createExclude?: string[]
 }
 
 export type PageResult = {
